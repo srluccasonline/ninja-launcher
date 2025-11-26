@@ -1,0 +1,39 @@
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+  margin: auto;
+  max-width: 38rem;
+  padding: 2rem;
+}
+
+.offline-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  flex-direction: column;
+  text-align: center;
+  gap: 12px;
+}
+
+.offline-wrapper h1 {
+  font-size: 1.8rem;
+}
+
+.offline-wrapper p {
+  color: #666;
+}
+
+.offline-retry {
+  background: #1976d2;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.offline-retry:hover {
+  background: #1565c0;
+}
