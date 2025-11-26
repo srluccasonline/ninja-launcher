@@ -1,4 +1,4 @@
-import { app, BrowserWindow } from 'electron';
+import { app, BrowserWindow, Menu } from 'electron';
 import path from 'node:path';
 import started from 'electron-squirrel-startup';
 
@@ -25,13 +25,17 @@ const createWindow = async () => {
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
     },
+    // Hide the menu bar for this window. On Windows/Linux you can press Alt
+    // to reveal the menu; to fully remove menus app-wide, we also call
+    // Menu.setApplicationMenu(null) below.
+    autoHideMenuBar: true,
   });
 
   // and load the index.html of the app.
   const online = await isOnline();
   if (online) {
     // If there is an internet connection, load the desired URL.
-    await mainWindow.loadURL('https://www.google.com.br');
+    await mainWindow.loadURL('https://ninjabr-one.vercel.app');
   } else if (MAIN_WINDOW_VITE_DEV_SERVER_URL) {
     // DEV: If offline but local dev server is present, load the dev server (useful for development);
     await mainWindow.loadURL(MAIN_WINDOW_VITE_DEV_SERVER_URL);
@@ -41,14 +45,25 @@ const createWindow = async () => {
     );
   }
 
+  // Remove the menu for this window. This is a per-window call; we also
+  // remove the application menu below to avoid having a menu available.
+  mainWindow.removeMenu();
+
   // Open the DevTools.
-  mainWindow.webContents.openDevTools();
+  //mainWindow.webContents.openDevTools();
 };
 
 // This method will be called when Electron has finished
 // initialization and is ready to create browser windows.
 // Some APIs can only be used after this event occurs.
-app.on('ready', createWindow);
+app.on('ready', () => {
+  // Disable the application menu (works app-wide). On macOS, apps are
+  // expected to have a menu bar so you might want to skip this on darwin.
+  if (process.platform !== 'darwin') {
+    Menu.setApplicationMenu(null);
+  }
+  createWindow();
+});
 
 // Quit when all windows are closed, except on macOS. There, it's common
 // for applications and their menu bar to stay active until the user quits
